@@ -28,14 +28,23 @@
     // Some and Every Checks
     // Array.prototype.some() // is at least one person 19 or older?
     // Array.prototype.every() // is everyone 19 or older?
+    const hasAdult = people.some((currentPerson) => ((new Date()).getFullYear()) - currentPerson.year >= 19); 
+    const allAdults = people.every((currentPerson) => ((new Date()).getFullYear()) - currentPerson.year >= 19);
 
     // Array.prototype.find()
     // Find is like filter, but instead returns just the one you are looking for
     // find the comment with the ID of 823423
+    const comment = comments.find((currentComment) => currentComment.id === 823423);
 
     // Array.prototype.findIndex()
     // Find the comment with this ID
     // delete the comment with the ID of 823423
+    const commentIndex = comments.findIndex((currentComment) => currentComment.id === 823423);
+    //splice() solution:
+    //comments.splice(commentIndex, 1);
+
+    //destructing statement (with ...rest) solution:
+    //const newComments = [...comments.slice(0, commentIndex), ...comments.slice(commentIndex + 1)];
 
   </script>
 </body>
